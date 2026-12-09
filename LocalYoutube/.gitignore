@@ -1,0 +1,15 @@
+/core/target/
+/bin/
+/.qa-*
+/.env
+/.env.*
+*.part
+*.ytdl
+*.log
+__pycache__/
+node_modules/
+
+# Local runtime data
+/cache/
+/media/
+/extension-id.txt

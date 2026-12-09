@@ -1,0 +1,32 @@
+{
+  "source": "https://github.com/brave/leo",
+  "commit": "ff620e4e53b70dc9868c2215c5cb56e8145e92df",
+  "license": "MPL-2.0",
+  "tokens_source": "src/tokens/universal.variables.json; src/tokens/universal.tokens.json",
+  "sha256": {
+    "arrow-left.svg": "8f80f5bd282605f5408d41df81122d294b87231b3502ae237ee33ea0bb6fb91d",
+    "more-horizontal.svg": "20d474ac4912968be298165166a41a94a3a3df0c9c2156135b203fde1b6ea1da",
+    "settings.svg": "eeed986fac91f6e5c6adb149ea2abd8a4ff02fe14501ec2c043f5b4ad1e6f8be",
+    "add-circle-filled.svg": "4ab5cc4b437c589d38d544973525a531c6c658a105388c80a689ce52e6fe1ec0",
+    "product-playlist.svg": "2e9e6455d17ca7f8804f3e09e7513e628814ac605a2fb84f34d32968e1cf8dd1",
+    "history.svg": "316518d2e348888bd3ecb859a597d30c709036caa27b2d8b0ef67065598c82e9",
+    "radio-unchecked.svg": "3122cdb1649a2a252bd57947e2b44fe7580e26d9e2d1fc414b760c20042a6a63",
+    "check-circle-filled.svg": "e6dec471620adc3daeb15bde3b8f79c2650a3f7b8752abf80dfb3d0485f755df",
+    "check-circle-outline.svg": "d3371c5c417853431f89fdc88135479c68ab380769bd43a14867bfa66d3bb985",
+    "play-filled.svg": "bde14f394b3f15c655168d07e35758573db0fa2263aaf08f4e1eb968a60a1795",
+    "pause-filled.svg": "c6e25c882443d88263e0fcb68ba0d3b01c7070c45ae380ec3241bb6313483589",
+    "volume-on.svg": "9deed1ce1aa13db24bc2c2d8aa15ddc845d43a0336fd33bba0777b3e6207ed2a",
+    "volume-off.svg": "981a2c540e58fc81cb4565100903fcad21878e5bc003a103ce7caa8675ca3665",
+    "drag.svg": "76568c5cde68d9b91678e2117a64868298544f58e36c07fac0d1132d82480a35",
+    "arrow-up.svg": "cdf1843ec4634ee99363a26ff130c7a4ddb6d9181ed60d30560c5d209a7ba76a",
+    "arrow-down.svg": "2034ee296b1d318625ccdc5cfa4ef0b8d38e1c3125edacda945385fa9df46a36",
+    "carat-right.svg": "6942c68d20bb5e4684c64ff52598a64e39bb060ce3733fe766ba37ebaf3d36cf",
+    "trash.svg": "745ebc3b74d2511f265d5ca6e9137bcd707cf2b0a9d7ff1cf62f88605d28cc29",
+    "folder-exchange.svg": "a86120589d0ad20ffbe2986575c1e07c325a8bd5aee574f21db3138397de595f",
+    "edit-box.svg": "67febf2adeb3518c85f0b5fc53f7228cb6e412354f9c8862b5f35fb235636d30",
+    "close.svg": "70ae8ea3e4ce5b523a9c6c14936776f4f089b6d812773a973a036caf9f62d2be",
+    "download.svg": "c8d9c092c1318280fae1d59b6d228cc4b61410554ae7d6c107c0e1f045b4c924",
+    "file-audio.svg": "4f08ea74252a9a4506d1237b88c42ed2dfa348bb05dd6416ca5e9d33d4bd5009",
+    "file-video.svg": "448be7f56fdca6295a46aa51088cfcdd9bc19f9aa8a958cc8ed7baa1512688f9"
+  }
+}

@@ -1,0 +1,32 @@
+/* Generated values: brave/leo ff620e4e53b70dc9868c2215c5cb56e8145e92df, MPL-2.0. */
+:root{--page:#fafafb;--ink:#1c1c1d;--sub:#464649;--tertiary:#78787c;--line:#e4e4e5;--surface:#f2f2f3;--panel:#ffffff;--hover:#eef2ff;--primary:#434fcf;--icon:#464649;--danger-color:#b4020e;--success-color:#1c713d;--leo-spacing-none:0px;--leo-spacing-xs:2px;--leo-spacing-s:4px;--leo-spacing-m:8px;--leo-spacing-l:12px;--leo-spacing-xl:16px;--leo-spacing-2xl:24px;--leo-spacing-3xl:32px;--leo-spacing-4xl:40px;--leo-spacing-5xl:48px;--leo-spacing-6xl:64px;--leo-spacing-7xl:80px;--leo-spacing-8xl:96px;--leo-spacing-9xl:160px;--leo-radius-2xs:1px;--leo-radius-xs:2px;--leo-radius-s:4px;--leo-radius-m:8px;--leo-radius-l:12px;--leo-radius-xl:16px;--leo-radius-xxl:24px;--leo-radius-full:1000px;--leo-radius-android-list-group:20px;--leo-radius-android-dialog:28px;--leo-radius-ios-modals:38px;--leo-radius-ios-settings-groups:26px;--leo-radius-browserwindow-macos26:16px;--leo-radius-browsercontent-macos26-bigger:12px;--leo-radius-browsercontent-macos26-smaller:6px;--leo-radius-browserwindow-macoslegacy:10px;--leo-radius-browsercontent-macoslegacy:6px;--leo-radius-browserwindow-windows:8px;--leo-radius-browsercontent-windows:4px;--leo-duration-xs:50ms;--leo-duration-s:100ms;--leo-duration-m:200ms;--leo-duration-l:300ms;--leo-duration-xl:500ms;--leo-easing-linear:cubic-bezier(0, 0, 1, 1);--leo-easing-in:cubic-bezier(0.5, 0, 0.5, 1);--leo-easing-out:cubic-bezier(0, 0, 0.58, 1);--leo-easing-in-out:cubic-bezier(0.42, 0, 0.58, 1);--leo-easing-in-out-back:cubic-bezier(0.7, -0.4, 0.4, 1.4);--leo-icon-xs:16px;--leo-icon-s:18px;--leo-icon-m:20px;--leo-icon-l:24px;--leo-icon-xl:32px;}
+@media(prefers-color-scheme:dark){:root{--page:#141415;--ink:#e4e4e5;--sub:#c9c9ca;--tertiary:#909093;--line:#303032;--surface:#252527;--panel:#1c1c1d;--hover:#1a1f38;--primary:#bcc6f3;--icon:#c9c9ca;--danger-color:#fcb4aa;--success-color:#54ea8b;}}
+:root{--font-heading:600 16px/24px system-ui,sans-serif;--letter-heading:-0.23px;}
+:root{--font-row:600 14px/22px system-ui,sans-serif;--letter-row:-0.23px;}
+:root{--font-small:400 12px/18px system-ui,sans-serif;--letter-small:-0.08px;}
+:root{--leo-shadow-03:0px 10px 15px -3px #00000014, 0px 4px 6px -4px #00000014;}
+:root{--leo-shadow-05:0px 25px 50px -12px #00000014, 0px 8px 10px -6px #00000014;}
+.leo-icon[data-icon='arrow-left']{--asset:url('brave-leo/arrow-left.svg');}
+.leo-icon[data-icon='more-horizontal']{--asset:url('brave-leo/more-horizontal.svg');}
+.leo-icon[data-icon='settings']{--asset:url('brave-leo/settings.svg');}
+.leo-icon[data-icon='add-circle-filled']{--asset:url('brave-leo/add-circle-filled.svg');}
+.leo-icon[data-icon='product-playlist']{--asset:url('brave-leo/product-playlist.svg');}
+.leo-icon[data-icon='history']{--asset:url('brave-leo/history.svg');}
+.leo-icon[data-icon='radio-unchecked']{--asset:url('brave-leo/radio-unchecked.svg');}
+.leo-icon[data-icon='check-circle-filled']{--asset:url('brave-leo/check-circle-filled.svg');}
+.leo-icon[data-icon='check-circle-outline']{--asset:url('brave-leo/check-circle-outline.svg');}
+.leo-icon[data-icon='play-filled']{--asset:url('brave-leo/play-filled.svg');}
+.leo-icon[data-icon='pause-filled']{--asset:url('brave-leo/pause-filled.svg');}
+.leo-icon[data-icon='volume-on']{--asset:url('brave-leo/volume-on.svg');}
+.leo-icon[data-icon='volume-off']{--asset:url('brave-leo/volume-off.svg');}
+.leo-icon[data-icon='drag']{--asset:url('brave-leo/drag.svg');}
+.leo-icon[data-icon='arrow-up']{--asset:url('brave-leo/arrow-up.svg');}
+.leo-icon[data-icon='arrow-down']{--asset:url('brave-leo/arrow-down.svg');}
+.leo-icon[data-icon='carat-right']{--asset:url('brave-leo/carat-right.svg');}
+.leo-icon[data-icon='trash']{--asset:url('brave-leo/trash.svg');}
+.leo-icon[data-icon='folder-exchange']{--asset:url('brave-leo/folder-exchange.svg');}
+.leo-icon[data-icon='edit-box']{--asset:url('brave-leo/edit-box.svg');}
+.leo-icon[data-icon='close']{--asset:url('brave-leo/close.svg');}
+.leo-icon[data-icon='download']{--asset:url('brave-leo/download.svg');}
+.leo-icon[data-icon='file-audio']{--asset:url('brave-leo/file-audio.svg');}
+.leo-icon[data-icon='file-video']{--asset:url('brave-leo/file-video.svg');}

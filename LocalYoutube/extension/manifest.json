@@ -1,0 +1,44 @@
+{
+  "manifest_version": 3,
+  "name": "LocalYoutube",
+  "version": "2.0.1",
+  "description": "Manual download + automatic local playback on YouTube.",
+  "permissions": [
+    "storage",
+    "sidePanel"
+  ],
+  "host_permissions": [
+    "http://127.0.0.1:47862/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.youtube.com/*"
+      ],
+      "js": [
+        "player-bridge.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "https://www.youtube.com/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAoNOy4IcurG2JpW7B1GxQ0lQEawuuWApjPj2zGuRajTYMJ83smlp7jzvIf+tVxONTT7Rbmb6Vt0nlGyzwngiSOPYpBevMN8E5uWDCaZaP56vbfrPl0GB/G3WoziVhAdKpXGH0RCdcZe4ELhAc/+it9lEcv4dQi0V4V0osf0qd0ELMjwco9k+sy5fRkXxJGP90P1tcZ9h1wiM9/sKnbiKMSLBHLyP2zT0J85vOaeyKpZpbyjqhW8JGJMw1ngzHI1mdBX1PTJUGC77vkPBj1qEGtRNGVhbrjOQl3f5Z+qnUe9uRKnH8oAy9IjvHfn2nVZICEJfxj+QEKwZivh8RTQgCfQIDAQAB",
+  "action": {
+    "default_title": "Open LocalYoutube sidebar"
+  },
+  "side_panel": {
+    "default_path": "manager.html"
+  }
+}

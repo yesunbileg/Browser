@@ -1,0 +1,16 @@
+import assert from "node:assert/strict";
+import "../extension/queue.js";
+const ids=["a","b","c"],q={ids,id:"a",history:["a"],visited:new Set(["a"])},Q=globalThis.LocalQueue;
+assert.equal(Q.next(q,ids,1,false,false),"b");
+assert.equal(Q.next(q,ids,-1,false,false),null);
+assert.equal(Q.next(q,ids,-1,false,true),"c");
+assert.equal(Q.next(q,ids,1,true,false,()=>0),"b");
+q.id="b";Q.record(q,"b",1,true);
+assert.equal(Q.next(q,ids,1,true,false,()=>0),"c");
+assert.equal(Q.next(q,ids,-1,true,false),"a");
+q.id="c";Q.record(q,"c",1,true);
+assert.equal(Q.next(q,ids,1,true,false),null);
+assert.equal(Q.next(q,ids,1,true,true,()=>0),"a");
+assert.equal(Q.next(q,["c"],1,false,true),"c");
+assert.equal(Q.next(q,["a","b"],1,false,true),null);
+console.log("PASS queue: sequential, boundaries, shuffle without repeats, previous, repeat, removed media");
