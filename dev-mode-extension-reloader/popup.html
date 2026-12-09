@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dev Mode Extension Reloader</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="header">
+        <div>
+          <h1>Dev Mode Reloader</h1>
+          <p class="subtitle">Local unpacked extensions (<code>installType: development</code>)</p>
+        </div>
+        <span id="count-label" class="count-label">0 dev</span>
+      </header>
+
+      <section class="actions">
+        <button id="reload-all-btn" class="primary-btn" type="button">
+          Reload All Dev Extensions
+        </button>
+        <label class="toggle-row">
+          <input id="reload-tab-checkbox" type="checkbox" />
+          <span>Reload active tab after refresh</span>
+        </label>
+      </section>
+
+      <p id="status-banner" class="status" role="status" aria-live="polite"></p>
+
+      <section class="list-section">
+        <div class="list-header">
+          <span>Detected Local Extensions</span>
+          <button id="refresh-list-btn" class="link-btn" type="button">Refresh</button>
+        </div>
+        <ul id="ext-list" class="ext-list"></ul>
+      </section>
+    </main>
+    <script src="popup.js"></script>
+  </body>
+</html>

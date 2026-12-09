@@ -1,0 +1,40 @@
+{
+  "action": {
+    "default_icon": "icon19.png",
+    "default_title": "Reload Extensions"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "commands": {
+    "reload": {
+      "description": "Reload all extensions in development",
+      "suggested_key": {
+        "default": "Alt+Shift+R"
+      }
+    }
+  },
+  "description": "MV3-safe URL reloader: http://reload.extensions/ or ?id=EXTENSION_ID for one unpacked extension.",
+  "host_permissions": [
+    "http://reload.extensions/*"
+  ],
+  "icons": {
+    "128": "icon128.png",
+    "16": "icon16.png",
+    "48": "icon48.png"
+  },
+  "manifest_version": 3,
+  "name": "Extensions Reloader (Fixed)",
+  "options_ui": {
+    "open_in_tab": true,
+    "page": "options.html"
+  },
+  "permissions": [
+    "tabs",
+    "management",
+    "storage",
+    "webNavigation",
+    "alarms"
+  ],
+  "version": "2.0.2"
+}

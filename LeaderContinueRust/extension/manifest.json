@@ -1,0 +1,37 @@
+{
+  "manifest_version": 3,
+  "name": "Leader Auto Continue — 5s",
+  "version": "4.7.2",
+  "description": "Project-only OmniMCP native background agent + regular ChatGPT UI fallback; independent 5-second timers, fail-closed verified final text.",
+  "permissions": [
+    "storage",
+    "webRequest",
+    "tabs",
+    "offscreen",
+    "alarms",
+    "nativeMessaging"
+  ],
+  "host_permissions": [
+    "https://chatgpt.com/*"
+  ],
+  "background": {
+    "service_worker": "background.mjs",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://chatgpt.com/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_title": "Leader Auto Continue — chats",
+    "default_popup": "popup.html"
+  },
+  "version_name": "4.7.2-rc1"
+}
