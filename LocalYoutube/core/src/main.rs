@@ -1,4 +1,6 @@
 // LocalYoutube core: std-only. 127.0.0.1 server = file index + Range streaming + yt-dlp download runner.
+mod media_view;
+
 use std::collections::HashSet;
 use std::collections::{HashMap, VecDeque};
 use std::fs::{self, File};
@@ -139,6 +141,9 @@ fn restore_partials(st: &State) {
     }
 }
 fn library_json() -> String {
+    let data = dir();
+    let project_view = media_view::enabled(&data);
+    let mut completed = Vec::new();
     let mut seen = HashSet::new();
     let mut rows = Vec::new();
     let mut bytes = 0u64;
@@ -148,6 +153,11 @@ fn library_json() -> String {
                 let Ok(m) = p.metadata() else {
                     continue;
                 };
+                if project_view {
+                    if let Some(item) = media_view::Completed::new(&id, f, &m) {
+                        completed.push(item);
+                    }
+                }
                 let mut size = m.len();
                 if seen.insert((m.dev(), m.ino())) {
                     bytes = bytes.saturating_add(m.len());
@@ -169,6 +179,13 @@ fn library_json() -> String {
                     m.mtime()
                 ));
             }
+        }
+    }
+    if project_view {
+        // Serialize view cleanup with the existing backend remove operation.
+        let _jobs = jobs().lock().unwrap();
+        if let Err(error) = media_view::reconcile(&data, &completed) {
+            eprintln!("localyoutube: direct library view not updated: {error}");
         }
     }
     format!("{{\"uniqueBytes\":{bytes},\"files\":[{}]}}", rows.join(","))
@@ -1126,6 +1143,9 @@ fn main() {
     );
     let st: State = Arc::new(Mutex::new(HashMap::new()));
     restore_partials(&st);
+    if media_view::enabled(&dir()) {
+        let _ = library_json();
+    }
     let (tx, rx) = mpsc::sync_channel::<TcpStream>(16);
     let rx = Arc::new(Mutex::new(rx));
     for _ in 0..16 {
@@ -1146,6 +1166,56 @@ fn main() {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn library_refresh_exposes_completed_audio_in_a_synthetic_local_view() {
+        const CHILD: &str = "LYT_TEST_MEDIA_VIEW_CHILD";
+        const ID: &str = "fixture_001";
+        if std::env::var_os(CHILD).is_some() {
+            assert!(dir()
+                .parent()
+                .and_then(std::path::Path::file_name)
+                .and_then(std::ffi::OsStr::to_str)
+                .is_some_and(|name| name.starts_with("lyt-view-library-test-")));
+            assert!(library_json().contains(r#""format":"a""#));
+            return;
+        }
+        let root =
+            std::env::temp_dir().join(format!("lyt-view-library-test-{}", std::process::id()));
+        fs::create_dir(&root).unwrap();
+        struct Cleanup(PathBuf);
+        impl Drop for Cleanup {
+            fn drop(&mut self) {
+                let _ = fs::remove_dir_all(&self.0);
+            }
+        }
+        let _cleanup = Cleanup(root.clone());
+        let data = root.join(".data");
+        let format = data.join(ID).join("a");
+        fs::create_dir_all(&format).unwrap();
+        // Structural headers only: deliberately no audio/video samples.
+        let source = format.join("media.m4a");
+        fs::write(&source, b"\0\0\0\x08ftyp\0\0\0\x08moov\0\0\0\x09mdatx").unwrap();
+        let ran = Command::new(std::env::current_exe().unwrap())
+            .args([
+                "--exact",
+                "tests::library_refresh_exposes_completed_audio_in_a_synthetic_local_view",
+            ])
+            .env_clear()
+            .env(CHILD, "1")
+            .env("LYT_DIR", &data)
+            .output()
+            .unwrap();
+        assert!(ran.status.success(), "{:?}", ran);
+        let direct = root
+            .join("Audio")
+            .join("LocalYoutube [fixture_001] - Audio.m4a");
+        let before = source.metadata().unwrap();
+        let after = direct
+            .metadata()
+            .expect("library refresh should expose completed audio");
+        assert_eq!((before.dev(), before.ino()), (after.dev(), after.ino()));
+    }
     #[test]
     fn format_selection() {
         assert_eq!(selector("t", false, false), selector("a", false, false));

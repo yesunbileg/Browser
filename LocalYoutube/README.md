@@ -23,4 +23,8 @@ The core listens on loopback port 47862 by default. Start the binary and load th
 
 The tests directory contains environment-specific integration/QA scripts, not portable CI tests. The full Leo component library is not bundled. PWA compatibility is not exhaustively verified.
 
+## Local media layout
+
+For a directly browsable local library, set `LYT_DIR` to an absolute `.data` directory, such as `/mnt/work/Music/LocalYoutube/.data`. Completed local files remain in the backend's ID/format directories and are exposed as ordinary, no-copy hardlinks in sibling `Audio/` and `Video/` directories. The view refreshes at startup and when the local library is refreshed. Existing unrelated files are never overwritten; a last known media copy is not implicitly deleted. The private `.media-view.tsv` index stays inside `.data`.
+
 Downloaded media, browser profiles, credentials and compiled binaries are excluded.
